@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Stack is TanStack Start (not Next.js, which the hosting does not run); the invitation is the single route `src/routes/index.tsx`.
+- All invitation copy, dates, venues, map links and per-section colors live in `src/content/wedding.ts`; components never hard-code content, so editing stays in one file.
+- Invitation UI lives in `src/components/invite/`; ornaments are inline SVG, generated artwork is referenced through `src/assets/*.asset.json` pointers.
+- Per-section accent color is passed as the `--section` CSS variable and used via the `section` color token; other colors are tokens in `src/styles.css`.
+- Animate only transform and opacity (Framer Motion, wrapped in `MotionConfig reducedMotion="user"`); no new npm packages beyond framer-motion and lucide-react, per the owner's constraint.

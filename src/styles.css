@@ -30,6 +30,18 @@
  */
 
 @theme inline {
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-sage: var(--sage);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-wreath-petal: var(--wreath-petal);
+  /* Set per section from src/content/wedding.ts */
+  --color-section: var(--section);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,25 +86,35 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  /* Invitation palette: paper #F7F3EA, ink #2E2A26, sage #7C8B6B, rose #C98F86 */
+  --paper: oklch(0.965 0.013 86.8);
+  --ink: oklch(0.288 0.009 67.4);
+  --sage: oklch(0.616 0.05 128.2);
+  --rose: oklch(0.704 0.072 28.9);
+  --rose-deep: oklch(0.56 0.085 28.9);
+  --gold: oklch(0.629 0.099 80.5);
+  --gold-deep: oklch(0.5 0.085 80.5);
+  --wreath-petal: oklch(0.87 0.045 28.9);
+  --section: var(--sage);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.98 0.01 87.5);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.98 0.01 87.5);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.93 0.02 86);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.93 0.02 86);
+  --muted-foreground: oklch(0.47 0.017 70.7);
+  --accent: oklch(0.93 0.02 86);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.866 0.03 85.6);
+  --input: oklch(0.866 0.03 85.6);
+  --ring: var(--ink);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -149,8 +171,44 @@
     border-color: var(--color-border);
   }
 
+  html {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+/* Small-caps label: Jost, wide tracking. */
+@utility label-caps {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* Display caps: Cormorant Garamond, wide tracking. */
+@utility display-caps {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* Fades the top and side edges of an illustration into the paper. */
+@utility soft-edges {
+  mask-image:
+    linear-gradient(to bottom, transparent, black 22%),
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-composite: intersect;
 }
